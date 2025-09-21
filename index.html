@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# & Unity 3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: background 0.3s ease;
+        }
+        
+        nav.scrolled {
+            background: rgba(15, 32, 39, 0.95);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: #61dafb;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin: 0 15px;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #61dafb;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(97, 218, 251, 0.1), transparent 70%);
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.5s ease;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            animation: fadeInUp 2s ease;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #61dafb;
+            color: #0f2027;
+        }
+        
+        .btn-primary:hover {
+            background: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(97, 218, 251, 0.3);
+        }
+        
+        .btn-secondary {
+            border: 2px solid #61dafb;
+            color: #61dafb;
+        }
+        
+        .btn-secondary:hover {
+            background: #61dafb;
+            color: #0f2027;
+            transform: translateY(-5px);
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 5%;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            color: #fff;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #61dafb;
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #ccc;
+        }
+        
+        /* Features */
+        .features {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px;
+            margin: 40px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(97, 218, 251, 0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            background: rgba(97, 218, 251, 0.05);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: #61dafb;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .feature-card p {
+            color: #ccc;
+        }
+        
+        /* Applications */
+        .applications {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px;
+            margin: 40px 0;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 15px 30px;
+            background: transparent;
+            border: none;
+            color: #ccc;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .tab::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: #61dafb;
+            transition: width 0.3s ease;
+        }
+        
+        .tab.active {
+            color: #61dafb;
+        }
+        
+        .tab.active::after {
+            width: 50%;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tab-content p {
+            color: #ccc;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* Resources */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .resource-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(97, 218, 251, 0.1);
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            background: rgba(97, 218, 251, 0.05);
+        }
+        
+        .resource-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .resource-card p {
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        
+        .resource-link {
+            color: #61dafb;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .resource-link i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .resource-link:hover {
+            transform: translateX(5px);
+        }
+        
+        .resource-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(15, 32, 39, 0.95);
+            padding: 60px 5% 30px;
+            text-align: center;
+            color: #ccc;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+        
+        .footer-column h3 {
+            color: #61dafb;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: #61dafb;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: #61dafb;
+            color: #0f2027;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .features, .applications {
+                padding: 40px 20px;
+            }
+            
+            section {
+                padding: 80px 5%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">
+            <i class="fas fa-cube"></i>
+            <span>C#</span> & Unity
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Accueil</a></li>
+            <li><a href="#features">Fonctionnalités</a></li>
+            <li><a href="#applications">Applications</a></li>
+            <li><a href="#resources">Ressources</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>L'Alliance Puissante de <span style="color: #61dafb;">C#</span> et <span style="color: #61dafb;">Unity 3D</span></h1>
+        <p>Découvrez comment C# et Unity 3D révolutionnent le développement d'applications 3D interactives et immersives</p>
+        <div class="hero-buttons">
+            <a href="#features" class="btn btn-primary">Explorer les Fonctionnalités</a>
+            <a href="#applications" class="btn btn-secondary">Voir les Applications</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="section-title">
+            <h2>Points Essentiels</h2>
+            <p>Découvrez les éléments clés qui font de C# et Unity un duo incontournable</p>
+        </div>
+        
+        <div class="features">
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Moteur de Rendu et Scripting</h3>
+                    <p>Le moteur de rendu de Unity gère tout l'aspect visuel, tandis que les scripts C# apportent l'interactivité et la logique métier.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3>Éditeur Unity</h3>
+                    <p>Une interface graphique intuitive pour importer des assets, créer des scènes et configurer l'éclairage et les caméras.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <h3>Système de Composants</h3>
+                    <p>Une architecture modulaire basée sur les GameObjects et les Composants pour un développement flexible et organisé.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Multiplateforme</h3>
+                    <p>Déployez votre application sur plus de 25 plateformes différentes à partir d'une seule base de code.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section id="applications">
+        <div class="section-title">
+            <h2>Domaines d'Application</h2>
+            <p>Unity et C# sont utilisés dans de nombreux domaines au-delà du jeu vidéo</p>
+        </div>
+        
+        <div class="applications">
+            <div class="tabs">
+                <button class="tab active" data-tab="games">Jeux Vidéo</button>
+                <button class="tab" data-tab="vr">Réalité Virtuelle</button>
+                <button class="tab" data-tab="ar">Réalité Augmentée</button>
+                <button class="tab" data-tab="archi">Visualisation Architecturale</button>
+                <button class="tab" data-tab="sim">Simulations</button>
+            </div>
+            
+            <div class="tab-content active" id="games-content">
+                <p>Unity est le moteur de jeu le plus populaire au monde, utilisé pour créer des jeux indépendants comme des blockbusters AAA. Des jeux comme Hollow Knight, Ori and the Blind Forest, et Monument Valley ont été créés avec Unity.</p>
+            </div>
+            
+            <div class="tab-content" id="vr-content">
+                <p>Unity domine le marché de la réalité virtuelle, avec plus de 60% de toutes les expériences VR et AR développées avec ce moteur. Des experiences immersives comme Beat Saber et Superhot VR montrent le potentiel de Unity pour la VR.</p>
+            </div>
+            
+            <div class="tab-content" id="ar-content">
+                <p>Pour la réalité augmentée, Unity permet de superposer du contenu numérique au monde réel via smartphones, tablettes ou lunettes AR. Des applications comme IKEA Place et Pokémon GO utilisent Unity pour leurs experiences AR.</p>
+            </div>
+            
+            <div class="tab-content" id="archi-content">
+                <p>Les architectes et designers utilisent Unity pour créer des visualisations interactives de leurs projets. Les clients peuvent ainsi visiter virtuellement un bâtiment avant sa construction, avec différents matériaux et éclairages.</p>
+            </div>
+            
+            <div class="tab-content" id="sim-content">
+                <p>Unity est largement utilisé pour créer des simulations dans divers domaines : formation médicale, entraînement militaire, simulateurs de conduite, etc. La physique réaliste et les graphiques de qualité permettent des expériences de formation immersives.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources">
+        <div class="section-title">
+            <h2>Ressources</h2>
+            <p>Les meilleures ressources pour apprendre et se perfectionner avec Unity et C#</p>
+        </div>
+        
+        <div class="resources-grid">
+            <div class="resource-card animate-on-scroll">
+                <h3>Documentation Officielle</h3>
+                <p>La documentation Unity est extrêmement complète et constitue la référence ultime pour tout développeur.</p>
+                <a href="#" class="resource-link">Explorer la documentation <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="resource-card animate-on-scroll">
+                <h3>Unity Learn</h3>
+                <p>Des tutoriels gratuits, des projets guidés et des cours pour tous les niveaux proposés par Unity.</p>
+                <a href="#" class="resource-link">Découvrir Unity Learn <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="resource-card animate-on-scroll">
+                <h3>Asset Store</h3>
+                <p>Une immense bibliothèque d'assets, de scripts et d'outils pour accélérer votre développement.</p>
+                <a href="#" class="resource-link">Visiter l'Asset Store <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="resource-card animate-on-scroll">
+                <h3>Communautés</h3>
+                <p>Forums, subreddits et serveurs Discord pour échanger avec d'autres développeurs Unity.</p>
+                <a href="#" class="resource-link">Rejoindre la communauté <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        
+        <div class="copyright">
+            <p>&copy; 2025 C# et Unity 3D. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Tab functionality
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                tabs.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Hide all tab content
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Show the corresponding tab content
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(`${tabId}-content`).classList.add('active');
+            });
+        });
+        
+        // Animation on scroll
+        const animateElements = document.querySelectorAll('.animate-on-scroll');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        animateElements.forEach(element => {
+            observer.observe(element);
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
